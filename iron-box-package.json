@@ -13,6 +13,8 @@
     "skills/iron-box-onboarding/references/jax-lore.md",
     "skills/iron-box-orchestration/SKILL.md",
     "skills/iron-box-orchestration/references/model-routing.md",
+    "skills/iron-box-project-onboarding/SKILL.md",
+    "skills/iron-box-development-supervision/SKILL.md",
     "scripts/iron_box.py",
     "docs/why-iron-box.md",
     "templates/codex-desktop.recommended.toml",

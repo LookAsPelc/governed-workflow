@@ -38,6 +38,13 @@ Onboarding explains relevant integrations and asks before installing or activati
 - The Desktop TOML template documents recommended client settings.
 - Jax is an optional onboarding companion.
 
+### Optional project workflow
+
+- [$iron-box-project-onboarding](skills/iron-box-project-onboarding/SKILL.md) connects a real project to Linear and Sortie, and records its goal and decision boundaries. The supervision skill takes over the real queue.
+- [$iron-box-development-supervision](skills/iron-box-development-supervision/SKILL.md) is the opt-in operating playbook for keeping that project's authorized work moving. It does not install or configure anything.
+
+These are separate from the original Iron Box skills. Invoke them only for projects using this workflow.
+
 ## Design influences
 
 Iron Box is independently implemented. It does not contain LongHorizon-Harness code or recreate its runtime. Earlier role profiles were adapted from [Sol-Governed Codex](https://github.com/BusyBee3333/sol-governed-codex); legal attribution is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
