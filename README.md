@@ -40,10 +40,11 @@ Onboarding explains relevant integrations and asks before installing or activati
 
 ### Optional project workflow
 
-- [$iron-box-project-onboarding](skills/iron-box-project-onboarding/SKILL.md) connects a real project to Linear and Sortie, and records its goal and decision boundaries. The supervision skill takes over the real queue.
-- [$iron-box-development-supervision](skills/iron-box-development-supervision/SKILL.md) is the opt-in operating playbook for keeping that project's authorized work moving. It does not install or configure anything.
+- [$iron-box-project-onboarding](skills/iron-box-project-onboarding/SKILL.md) connects the selected project to Linear and Sortie and records its goal, authority and dispatch rule.
+- [$iron-box-development-supervision](skills/iron-box-development-supervision/SKILL.md) keeps admitted work moving and keeps related changes aligned.
+- [$iron-box-issue-driven-development](skills/iron-box-issue-driven-development/SKILL.md) is the portable method for preparing, implementing, reviewing and delivering an issue.
 
-These are separate from the original Iron Box skills. Invoke them only for projects using this workflow.
+Invoke project onboarding for the selected project, then use the supervision entry point it recorded. Issue-driven development also works on its own. The original Iron Box setup and orchestration skills remain available for tool setup and delegation; the project workflow has no additional planning framework dependency.
 
 ## Design influences
 

@@ -1,29 +1,28 @@
 ---
 name: iron-box-project-onboarding
-description: Use when explicitly onboarding a real project into the Iron Box workflow with Sortie and Linear, or changing an existing project's wiring.
+description: Use when connecting a real project to an existing Linear, Sortie, and coding-agent environment or changing that project's workflow.
 ---
 
 # Project onboarding
 
-Connect a real project to its working environment and hand it over once the agreed configuration is in place. Start normal project work with `iron-box-development-supervision`.
+Connect the selected project and leave it ready for its first real issue. Reuse the authorized host, installed tools and existing repository, tracker project and launch path. Create a missing Linear project in the agreed team when authorized.
 
-## Establish the project contract
+## Record the project contract
 
-Look first in the selected Linear project and the existing source repository. Resolve only missing decisions that would change setup. Keep one short contract in the existing project brief or project instructions, not a second backlog:
+Use one existing project brief or repository instruction file and link it from the other system. Record the product goal, users and what useful delivery means; link any existing domain rules. Record the actual Linear team and project, repository, base branch, execution host and workflow path.
 
-- Product goal, actual users, and what a useful result looks like. Distinguish old behavior from intended behavior.
-- Exact Linear workspace/team/project ID; existing repository and execution host, canonical base branch, and existing test/review entry points.
-- Product owner, product manager, implementation lead, and supervisor. Record existing threads and model/effort preferences where applicable. Pick no more expensive substitute without permission.
-- What a project manager may release to the queue, what the supervisor may move, and which changes require the owner. Record exactly what may be merged or deployed and where. Default to PR or review handoff, not automatic merge or deployment.
+Name who owns product decisions, prepares and admits work, implements it and supervises delivery. One person or agent can fill several roles; arrange independent review only where project policy or risk warrants it. Record who may move work, how review works, which actions require the owner, and exactly where work may be published, merged or deployed. Use review handoff as the default until further authority is granted. Use available, approved model and effort settings.
 
-Use the selected Linear project, its existing repository, and one shared project brief.
+## Configure the project
 
-## Wire Sortie to Linear
+1. Resolve the installed Sortie version and the workflow file the launcher actually reads. Map the team's existing states to backlog, runnable, review, blocked, owner decision and terminal roles. Record the agreed admission marker (normally a dedicated Linear label) and who applies it. Backlog and both kinds of review stay outside dispatch.
+2. Configure Linear and the repository in that workflow using the installed version's [Linear adapter](https://docs.sortie-ai.com/reference/adapter-linear/#query-filter) and [end-to-end example](https://docs.sortie-ai.com/getting-started/linear-codex-end-to-end/). For the documented Linear schema, `tracker.project` is the team key; `tracker.query_filter` scopes candidates by both exact project UUID and the admission label. Combine both with existing filters and active states. Example query filter value (substitute the real UUID and label):
+   ```json
+   {"project":{"id":{"eq":"PROJECT_UUID"}},"labels":{"some":{"name":{"eq":"ADMISSION_LABEL"}}}}
+   ```
+   If the installed version cannot express both constraints, leave automatic dispatch inactive and report the exact missing capability. Admission applies to selection; manage a running issue through the runtime's controls.
+3. Point issue workspaces at the agreed source and base; reuse a durable issue branch or PR on retries. Use the configured Git destination; a local repo and durable local branches are sufficient for local delivery. Give independent Sortie instances distinct workspace roots and state databases, and distinct dashboard ports where enabled. Allocate capacity across instances; preserve existing concurrency and retry budgets when updating a project. Reuse the authorized credentials through the host's secret mechanism, with only references in the workflow.
+4. In the actual [workflow prompt](https://docs.sortie-ai.com/guides/write-prompt-template/) and any rule/stage template that replaces it, pass the issue identifier, title and description, plus the location of the project instructions. Explicitly tell the receiving agent to load the relevant section of `iron-box-issue-driven-development` for its role. For a headless runner, configure a readable path to the packaged skill on that host, or use the runner's existing prompt/context mechanism to provide the needed section from the same version. A desktop plugin installation alone does not put a skill in a worker's context. If the worker cannot get those instructions, hand off the available configuration with that exact gap, leaving dispatch inactive.
+5. Apply the agreed configuration via the existing launch path. Record how supervision is invoked: the authorized scheduler/event and recipient if available, otherwise the named operator or agent who can invoke it on demand. Sortie dispatches issues; a supervisor invocation is separate. Apply normal startup only when requested and supported for that project.
 
-1. Use the project's actual execution environment. Inspect the installed Sortie version and existing supported workflow/configuration and launcher. If absent, install the official distribution with the supported method for that host; do not invent an installer and retain existing working integrations.
-2. Reuse the current Linear connection or ask only for the missing credential to be entered privately on the host. Reference it by environment variable and keep the value in the host's secret storage. A local Git repo is sufficient for local handoff; configure Git remote access only for agreed remote publishing.
-3. Update the project's existing Sortie workflow, or create one `WORKFLOW.md` if it does not exist. Use the installed version's supported syntax and the [Sortie Linear guide](https://docs.sortie-ai.com/getting-started/linear-codex-end-to-end/). If the installed configuration uses the team key in `tracker.project`, scope the query to the exact project UUID separately. Bind the tracker to the exact Linear project ID, not just the team, and bind the workspace source and base branch to the intended repo. Use isolated issue workspaces and keep one branch/PR per issue through retries. Keep changes scoped to this project.
-4. Map existing statuses deliberately. Only explicitly released work should dispatch (often Todo and Rework). Keep pending backlog and review outside the dispatch states. Distinguish Human Review (owner decision), In Review (work ready for review), and Blocked (specific obstruction). Set bounded concurrency and retry budgets in the workflow; preserve existing values unless the owner asked for changes. Save rejected attempts and CI feedback where the next run can resume.
-5. Use the project's existing launcher or service for normal operation; apply the agreed configuration without interrupting another project or an active owner-controlled run. Keep one launcher for the project. If access blocks a setting, finish the available setup and name the exact missing access.
-
-Handoff: say what is configured, where work enters, and what access or option remains outstanding. The supervision skill takes over the real queue.
+Hand off the project link, workflow path, admission rule and authority, Git delivery target, supervision entry point and actual operating status. Name any operator-owned setup still needed. The handoff ends at configuration; real work proceeds under `iron-box-development-supervision`.

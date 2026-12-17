@@ -15,6 +15,7 @@
     "skills/iron-box-orchestration/references/model-routing.md",
     "skills/iron-box-project-onboarding/SKILL.md",
     "skills/iron-box-development-supervision/SKILL.md",
+    "skills/iron-box-issue-driven-development/SKILL.md",
     "scripts/iron_box.py",
     "docs/why-iron-box.md",
     "templates/codex-desktop.recommended.toml",

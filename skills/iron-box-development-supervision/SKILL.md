@@ -1,25 +1,16 @@
 ---
 name: iron-box-development-supervision
-description: Use when explicitly supervising an already-configured Iron Box project with a Linear queue, Sortie, and separate product and implementation roles.
+description: Use when explicitly overseeing delivery, readiness, or stalled work in a configured agent development project.
 ---
 
 # Development supervision
 
-Own continuity and useful outcomes, not implementation. Read the existing project contract and judge work against its users and goal. Do not install tools, change settings, or build a second backlog. Use the current orchestration, repositories, and threads.
+Keep useful work moving and fitting together. Each invocation is one pass using the project's agreed scheduler or manual entry point, contract and permissions.
 
-## Roles and authority
+1. Read the shared goal, current tracker work and relevant product decisions. Inspect the actual implementation session or commit, PR and CI only when they change the next action. Treat a quiet product manager as normal; distinguish missing evidence from stopped work.
+2. Promote only work admitted by the authorized product role, with the configured tracker marker and no open blockers or duplicate implementation. Ask for direction when worthwhile, not merely to fill space. An empty queue is a valid result.
+3. Judge admission by independence, not size. A runnable issue names the user outcome, the owned change surface, the shared rule or interface it must preserve, and an observable example. If multiple parts still disagree on a shared rule or contract, route one integrated outcome to the context-holding product and implementation leads. Delegate bounded pieces once the shared decision is recorded and link it in each issue. Example: one stock balance of 25 with two source rows remains 25 through inventory and reporting; the two origins remain traceable.
+4. Give stalled work a concrete next action on its existing branch. For red CI, let the configured retry or rework path handle the failure; when exhausted, hand the existing artifact and failure to the lead. If code and current CI are good but publishing or the tracker update failed, recover that handoff with the authorized lead or tool. Use the existing issue or thread and the available permissions. Stop repeating identical failures; preserve work and advance independent outcomes. Route a real product decision to its owner with a recommendation and consequence.
+5. Follow useful results through the agreed delivery boundary. Use `iron-box-issue-driven-development` for review and integration. Distinguish current-commit CI, review, tracker handoff, merge and deployment. Use configured checks and approvals, and check shared behavior across changes when it matters. Handoff after green required checks is progress, not delivery when the contract requires merge or deployment.
 
-- Product owner: consequential product rules, scope changes, and actions reserved in the project contract.
-- Product manager: vision, priorities, meaningful stories and permission to enter the queue. Consult this role on readiness or direction; an idle PM is normal.
-- Implementation lead and workers: technical choices, implementation, CI repair, and review. Coordinate with the existing issue or team thread, not a new expensive session.
-- Supervisor: verify progress from Linear, the PM and implementation context, and actual PR/CI when relevant. Keep authorized work moving and escalate only what the right owner can decide. Do not take over a worker's branch.
-
-## One supervision pass
-
-1. Read the project's current issues and any new decisions from the PM and implementation lead. Check existing PR, CI, or run evidence where it changes the next action. Never call an inaccessible thread idle. Do not interrupt productive work.
-2. If the queue falls below its agreed reserve (default two, unless the project chooses otherwise), move the highest-priority **explicitly released**, actionable and unblocked story into the dispatch state. Recheck the project, status, dependencies and ownership before writing. A backlog item, priority, or an acknowledgement alone is not a release. Do not duplicate active work, queue epics, or fill with unimportant tasks.
-3. If an issue stalls, fix the handoff rather than restarting the work. Red CI: have the existing worker continue on the same branch with the current failing evidence. Green CI but broken PR or tracker update: tell the implementation lead exactly what failed, preserve existing review and commit, and recover that handoff without reimplementing. Bounded repeated failure: record cause/evidence, impact and next action; advance independent work instead of raising the budget or rerunning unchanged checks.
-4. Ask the PM to clarify a missing product direction or release. Ask the product owner only for an actual decision, with a recommendation and its consequence. Park just the dependent item in Human Review; leave independent work moving. A technical error is not a product-owner decision merely because a tool attached a human-help label.
-5. Follow current work through its authorized finish. Distinguish current-commit CI, independent review if required, Linear handoff, merge, and deployment. If required CI/review are green, use the agreed next step rather than inventing another sign-off or repeated check. Never merge or deploy outside the project agreement. A green open PR is not shipped.
-
-Report changes that matter: user value, actual outcome, and one outstanding blocker or decision. No routine nudges or status chatter. Use the already agreed cadence, do not create new scheduled tasks without delegation, and stop supervision on project closure or owner request.
+In the tracker keep a short result, next owner and remaining blocker if any. Notify the owner for a material decision, delivery or exception according to the project's reporting agreement. Use the existing cadence and stop at project closure or owner request.
